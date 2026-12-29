@@ -16,7 +16,7 @@ typedef enum {
 
 void gp_log(const char *fmt, ...);
 void *gp_alloc(size_t size);
-void gp_free(void *prt);
+void gp_free(void *ptr);
 uint32_t gp_now_ms(void);
 
 int gp_display_init(int width, int height);
