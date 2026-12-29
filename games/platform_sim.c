@@ -63,10 +63,10 @@ int gp_display_init(int width, int height) {
         return -1;
     }
 
-    g_fb = (uint16_t *)gp_alloc((size_t)width * (size_t)height + sizeof(uint16_t));
+    g_fb = (uint16_t *)gp_alloc((size_t)width * (size_t)height * sizeof(uint16_t));
 
     if (!g_fb) {
-        return -1
+        return -1;
     }
 
     return 0;
@@ -98,7 +98,7 @@ void gp_display_rect(int x, int y, int w, int h, uint16_t rgb565) {
     if (w <= 0 || h <= 0) return;
 
     for (int row = y; row < y + h; row++) {
-        uint16_t *dst = &g_df[row * g_w + x];
+        uint16_t *dst = &g_fb[row * g_w + x];
         for (int col = 0; col < w; col++) {
             dst[col] = rgb565;
         }
@@ -110,10 +110,10 @@ void gp_display_present(void) {
     SDL_UpdateTexture(g_texture, NULL, g_fb, g_w * (int)sizeof(uint16_t));
     SDL_RenderClear(g_renderer);
     SDL_RenderCopy(g_renderer, g_texture, NULL, NULL);
-    SDL_RenderPresent(g_rendere);
+    SDL_RenderPresent(g_renderer);
 }
 
-gp_key_t pg_pol_key(void) {
+gp_key_t gp_poll_key(void) {
     SDL_Event ev;
     while (SDL_PollEvent(&ev)) {
         if (ev.type == SDL_QUIT) {
