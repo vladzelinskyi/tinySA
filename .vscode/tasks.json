@@ -2,19 +2,21 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build",
+            "label": "Build SDL2 Sim (Debug)",
             "type": "shell",
-            "command": "make",
+            "command": "mkdir -p build_sim && gcc -DDESKTOP_SIM -g -O0 -Wall -Wextra -fsanitize=address,undefined games/sim_main.c games/game_worm.c $(pkg-config --cflags --libs sdl2) -o build_sim/sim",
             "group": {
                 "kind": "build",
                 "isDefault": true
-            }
+            },
+            "problemMatcher": ["$gcc"]
         },
         {
-            "label": "flash",
+            "label": "Build tinySA (Podman)",
             "type": "shell",
-            "command": "make dfu flash",
-            "group": "build"
+            "command": "./scripts/build.sh",
+            "group": "build",
+            "problemMatcher": []
         }
     ]
 }

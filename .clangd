@@ -1,0 +1,15 @@
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m4
+    - -mthumb
+  Remove:
+    - -mabi=*
+    - -march=*
+    - -mfpu=*
+    - -mfloat-abi=*
+    - -fno-tree-loop-distribute-patterns
+
+Diagnostics:
+  Suppress:
+    - non_asm_stmt_in_naked_function

@@ -2,6 +2,19 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Debug tinySA Games (SDL2)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_sim/sim",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Build SDL2 Sim (Debug)",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "externalConsole": false,
+            "stopAtEntry": false
+        },
+        {
             "name": "OpenOCD-Debug",
             "type": "cortex-debug",
             "request": "launch",
