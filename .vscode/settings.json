@@ -4,5 +4,11 @@
     "clangd.arguments": [
         "--query-driver=**/arm-none-eabi-gcc",
         "--background-index"
-    ]
+    ],
+    "[c]": {
+        "editor.formatOnSave": false,
+        "files.trimTrailingWhitespace": false,
+        "files.insertFinalNewline": false
+    },
+    "C_Cpp.dimInactiveRegions": false
 }
